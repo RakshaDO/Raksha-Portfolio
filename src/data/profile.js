@@ -52,7 +52,29 @@ export const profile = {
       coursework: [],
     },
   ],
-  // Empty by default. Adding verified entries automatically reveals the sections & nav links.
-  certifications: [],
+  certifications: [
+    {
+      id: 'ml-ai-foundations',
+      title: 'Machine Learning & AI Foundations Course',
+      subtitle: null,
+      provider: 'Udemy',
+      instructor: 'Data Science Academy, School of AI',
+      completionDate: 'March 16, 2026',
+      duration: '2.5 total hours',
+      pdfUrl: '/certificates/Machine_Learning_AI_Foundations.pdf',
+      downloadFilename: 'Machine_Learning_AI_Foundations.pdf',
+    },
+    {
+      id: 'full-stack-java-dev',
+      title: 'Full Stack Java Development',
+      subtitle: 'Java + JSP + Spring + Spring Boot + JavaScript + React',
+      provider: 'Udemy',
+      instructor: 'StudyEasy Organization, Chaand Sheikh',
+      completionDate: 'February 17, 2026',
+      duration: '84.5 total hours',
+      pdfUrl: '/certificates/Full_Stack_Java_Development.pdf',
+      downloadFilename: 'Full_Stack_Java_Development.pdf',
+    },
+  ],
   achievements: [],
 };

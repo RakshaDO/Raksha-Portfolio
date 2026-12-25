@@ -4,16 +4,16 @@ import { profile } from '../data/profile';
 import { SectionHeading } from '../components/SectionHeading';
 import { RevealBlock } from '../components/MotionWrapper';
 
-export function Education() {
+export function Education({ number = '06' }) {
   return (
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="pt-5 pb-4 sm:pt-6 sm:pb-5 lg:pt-7 lg:pb-5 bg-surface border-t border-rule"
+      className="pt-5 pb-4 sm:pt-6 sm:pb-5 lg:pt-7 lg:pb-5 bg-canvas border-t border-rule"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         <SectionHeading
-          number="05"
+          number={number}
           kicker="Academic Background"
           title={<span id="education-heading">Education</span>}
           subtitle="Confirmed Qualification"

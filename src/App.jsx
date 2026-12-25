@@ -15,7 +15,6 @@ import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 
 export function App() {
-  const hasCertifications = profile.certifications?.length > 0;
   const hasAchievements = profile.achievements?.length > 0;
 
   const navItems = useMemo(() => {
@@ -25,17 +24,15 @@ export function App() {
       { id: 'skills', label: 'Skills' },
       { id: 'experience', label: 'Experience' },
       { id: 'projects', label: 'Projects' },
+      { id: 'certificates', label: 'Certificates' },
       { id: 'education', label: 'Education' },
     ];
-    if (hasCertifications) {
-      items.push({ id: 'certifications', label: 'Certifications' });
-    }
     if (hasAchievements) {
       items.push({ id: 'achievements', label: 'Achievements' });
     }
     items.push({ id: 'contact', label: 'Contact' });
     return items;
-  }, [hasCertifications, hasAchievements]);
+  }, [hasAchievements]);
 
   // Keep browser Back/Forward hash navigation aligned directly beneath the sticky navbar
   useEffect(() => {
@@ -59,10 +56,9 @@ export function App() {
     return () => window.removeEventListener('popstate', handleHashNavigation);
   }, []);
 
-  let sectionCounter = 5;
-  const certificationsNumber = hasCertifications
-    ? String(++sectionCounter).padStart(2, '0')
-    : null;
+  let sectionCounter = 4;
+  const certificatesNumber = String(++sectionCounter).padStart(2, '0');
+  const educationNumber = String(++sectionCounter).padStart(2, '0');
   const achievementsNumber = hasAchievements
     ? String(++sectionCounter).padStart(2, '0')
     : null;
@@ -83,8 +79,8 @@ export function App() {
           <Skills />
           <Experience />
           <Projects />
-          <Education />
-          <Certifications number={certificationsNumber || '06'} />
+          <Certifications number={certificatesNumber} />
+          <Education number={educationNumber} />
           <Achievements number={achievementsNumber || '07'} />
           <Contact number={contactNumber} />
         </main>

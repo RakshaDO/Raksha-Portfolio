@@ -78,7 +78,7 @@ export function Navbar({ navItems }) {
         </a>
 
         {/* Center — Horizontal navigation */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 xl:gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
           {navItems.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -87,7 +87,7 @@ export function Navbar({ navItems }) {
                 href={`#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative py-2 text-[12px] font-medium tracking-[0.06em] transition-colors duration-200 ${
+                className={`relative py-2 text-[12px] font-medium tracking-[0.05em] whitespace-nowrap transition-colors duration-200 ${
                   isActive ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
